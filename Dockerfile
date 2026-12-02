@@ -1,5 +1,6 @@
-# Build from a reviewed, immutable upstream commit rather than a stale source ZIP.
-ARG UPSTREAM_REF=efb6c6d5796c427cb547fecc4f2a607c36ae7009
+# Build from a reviewed, immutable upstream commit.
+# v3.12.0 plus the upstream panel-restart deadlock fix.
+ARG UPSTREAM_REF=b2d7a9bb08d04d158a6d6bbe5e2dafd88f23fe85
 
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS source
 ARG UPSTREAM_REF
@@ -12,7 +13,6 @@ RUN apk add --no-cache ca-certificates git \
     && test "$(git -C /src rev-parse HEAD)" = "${UPSTREAM_REF}" \
     && rm -rf /src/.git
 
-# The current upstream frontend declares Node >=26 and npm >=11.
 FROM --platform=$BUILDPLATFORM node:26-alpine AS frontend
 WORKDIR /src
 COPY --from=source /src/ ./
@@ -53,11 +53,11 @@ RUN rm -f /etc/fail2ban/jail.d/alpine-ssh.conf \
     && sed -i "s/#allowipv6 = auto/allowipv6 = auto/g" /etc/fail2ban/fail2ban.conf
 RUN chmod +x /app/DockerEntrypoint.sh /app/x-ui /usr/bin/x-ui /app/vibenest-entrypoint.sh
 
-# VibeNest supplies PORT; the wrapper maps it to upstream's XUI_PORT.
 ENV PORT=8080 \
     XUI_IN_DOCKER=true \
     XUI_MAIN_FOLDER=/app \
     XUI_ENABLE_FAIL2BAN=false \
+    XUI_SKIP_HSTS=true \
     XUI_DB_TYPE="" \
     XUI_DB_DSN=""
 

@@ -31,7 +31,7 @@ COPY --from=frontend /src/internal/web/dist ./internal/web/dist
 RUN chmod +x DockerInit.sh DockerEntrypoint.sh x-ui.sh
 ENV CGO_ENABLED=1
 ENV CGO_CFLAGS="-D_LARGEFILE64_SOURCE"
-RUN go version && go build -ldflags "-w -s" -o build/x-ui main.go
+RUN go version && go build -ldflags "-w -s" -o build/x-ui .
 RUN sh ./DockerInit.sh "$TARGETARCH" "$TARGETVARIANT"
 
 FROM alpine:3.22

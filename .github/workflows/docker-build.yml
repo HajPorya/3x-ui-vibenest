@@ -17,8 +17,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Validate VibeNest entrypoint syntax
-        run: sh -n vibenest-entrypoint.sh
+      - name: Validate shell syntax
+        run: |
+          sh -n vibenest-entrypoint.sh
+          sh -n tests/test-vibenest-entrypoint.sh
+      - name: Test VibeNest entrypoint mapping
+        run: sh tests/test-vibenest-entrypoint.sh
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
       - name: Set up Docker Buildx
@@ -30,3 +34,5 @@ jobs:
           file: Dockerfile
           push: false
           platforms: linux/amd64,linux/arm64
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

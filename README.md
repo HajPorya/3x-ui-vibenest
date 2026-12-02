@@ -7,6 +7,7 @@ This repository builds the official [Sanaei 3X-UI](https://github.com/MHSanaei/3
 - Source is pinned to the immutable upstream commit [b2d7a9bb08d04d158a6d6bbe5e2dafd88f23fe85](https://github.com/MHSanaei/3x-ui/commit/b2d7a9bb08d04d158a6d6bbe5e2dafd88f23fe85). It is based on the v3.12.0 release and includes the subsequent upstream fix for an Xray-restart deadlock and bounded panel reload.
 - Frontend: Node 26 and npm 11 or newer, enforced by <code>npm ci --engine-strict</code>.
 - Backend: upstream <code>go.mod</code> requires Go 1.27.4. The <code>golang:1.27-alpine</code> image resolved to Go 1.27.4 in the previous CI build.
+- The builder uses <code>go build .</code> to compile the entire main package. The pinned upstream revision adds <code>panel_restart.go</code>, which defines symbols referenced by <code>main.go</code>; compiling only <code>main.go</code> fails with undefined symbols.
 - Runtime/build base: Alpine 3.22.
 - CI builds <code>linux/amd64</code> and <code>linux/arm64</code> without publishing an image.
 - The source revision is pinned, but upstream <code>DockerInit.sh</code> still downloads Xray, the latest <code>mtg-multi</code> release, and routing-rule data at build time. The full image is therefore not guaranteed to be bit-for-bit reproducible.

@@ -1,6 +1,6 @@
 # Build from a reviewed, immutable upstream commit.
-# v3.12.0 plus the upstream panel-restart deadlock fix.
-ARG UPSTREAM_REF=b2d7a9bb08d04d158a6d6bbe5e2dafd88f23fe85
+# Stable upstream v3.13.0.
+ARG UPSTREAM_REF=522ad1e4b1da642e3acb3c22af0e920b585ca5ce
 
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS source
 ARG UPSTREAM_REF

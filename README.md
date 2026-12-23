@@ -4,9 +4,9 @@ This repository builds the official [Sanaei 3X-UI](https://github.com/MHSanaei/3
 
 ## Upstream source and build baseline
 
-- Source is pinned to the immutable upstream commit [b2d7a9bb08d04d158a6d6bbe5e2dafd88f23fe85](https://github.com/MHSanaei/3x-ui/commit/b2d7a9bb08d04d158a6d6bbe5e2dafd88f23fe85). It is based on the v3.12.0 release and includes the subsequent upstream fix for an Xray-restart deadlock and bounded panel reload.
+- Source is pinned to the immutable upstream commit [522ad1e4b1da642e3acb3c22af0e920b585ca5ce](https://github.com/MHSanaei/3x-ui/commit/522ad1e4b1da642e3acb3c22af0e920b585ca5ce). It is the v3.13.0 stable release (published 2026-12-23).
 - Frontend: Node 26 and npm 11 or newer, enforced by <code>npm ci --engine-strict</code>.
-- Backend: upstream <code>go.mod</code> requires Go 1.27.4. The <code>golang:1.27-alpine</code> image resolved to Go 1.27.4 in the previous CI build.
+- Backend: upstream <code>go.mod</code> requires Go 1.27.5. The <code>golang:1.27-alpine</code> tag is used to follow the 1.27 patch line; CI must confirm the resolved patch version on each build.
 - The builder uses <code>go build .</code> to compile the entire main package. The pinned upstream revision adds <code>panel_restart.go</code>, which defines symbols referenced by <code>main.go</code>; compiling only <code>main.go</code> fails with undefined symbols.
 - Runtime/build base: Alpine 3.22.
 - CI builds <code>linux/amd64</code> and <code>linux/arm64</code> without publishing an image.
@@ -60,7 +60,7 @@ The Docker health check verifies that the configured panel port accepts TCP conn
 - [VibeNest deployment platform](https://www.vibenest.net/)
 - [VibeNest Terms of Service](https://www.vibenest.net/terms)
 - [Sanaei 3X-UI upstream release v3.12.0](https://github.com/MHSanaei/3x-ui/releases/tag/v3.12.0)
-- [Pinned upstream fix commit](https://github.com/MHSanaei/3x-ui/commit/b2d7a9bb08d04d158a6d6bbe5e2dafd88f23fe85)
+- [Pinned upstream fix commit](https://github.com/MHSanaei/3x-ui/commit/522ad1e4b1da642e3acb3c22af0e920b585ca5ce)
 - [Upstream environment-variable reference](https://docs.sanaei.dev/docs/reference/env-vars)
 - [Upstream panel settings](https://docs.sanaei.dev/docs/config/panel/)
 - [Upstream database guide](https://docs.sanaei.dev/docs/reference/database)

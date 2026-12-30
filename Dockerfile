@@ -1,6 +1,6 @@
 # Build from a reviewed, immutable upstream commit.
-# Stable upstream v3.13.0.
-ARG UPSTREAM_REF=522ad1e4b1da642e3acb3c22af0e920b585ca5ce
+# Stable upstream v3.13.5.
+ARG UPSTREAM_REF=8557685aa14feee51c69e1668890678bd0292380
 
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS source
 ARG UPSTREAM_REF
